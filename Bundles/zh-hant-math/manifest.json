@@ -1,0 +1,9 @@
+{
+  "id": "zh-hant-math",
+  "version": "1.0.0",
+  "name": "繁中數學論文包",
+  "engine": "NovaTeX ff56965",
+  "packages": ["mathtools", "cancel", "esint"],
+  "coverage": ["dcases* with Traditional Chinese conditions", "cancel and xcancel", "oiint"],
+  "sample": "main.tex"
+}

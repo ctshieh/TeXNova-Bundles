@@ -1,0 +1,9 @@
+{
+  "id": "ams-core",
+  "version": "1.0.0",
+  "name": "AMS 核心與定理範例包",
+  "engine": "NovaTeX",
+  "packages": ["amsmath", "amsfonts", "amssymb", "amsthm"],
+  "coverage": ["theorem references", "blackboard bold and symbols", "custom macros and starred operators"],
+  "sample": "main.tex"
+}
