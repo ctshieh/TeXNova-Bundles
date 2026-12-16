@@ -26,8 +26,10 @@
 #   texmf-index.json
 #       the same packages as a TeXNova-Bundles index (schemaVersion 1,
 #       categories, entries of kind "texmf": id, version, asset, bytes,
-#       sha256, category, ...), unsigned; the release carries it with
-#       texmf-index.json.sig, next to (not inside) the bundles' catalog.json.
+#       sha256, category, ...), unsigned and without urls; TeXNova-Bundles'
+#       tools/texmf_index.py adds each archive's release url and the serial,
+#       and the signed result goes to main as texmf/texmf-index.json (+ .sig).
+#       A local folder with this file and the archives works as a mirror.
 #
 # manifest.json (format 1), inside each archive, as the app reads it
 # (macos/BundleManager.swift):
