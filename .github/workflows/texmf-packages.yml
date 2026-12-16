@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Fetch upstream sources
         run: |
-          sh tools/texmf/fetch-texlive-packages.sh "$RUNNER_TEMP/texlive" cjk arphic arphic-ttf
+          sh tools/texmf/fetch-texlive-packages.sh "$RUNNER_TEMP/texlive" cjk arphic arphic-ttf accents bbold bbold-type1 esint esint-type1 stmaryrd titlesec wrapfig ulem
           mkdir "$RUNNER_TEMP/cwtex"
           curl -fsSL "$CWTEXQ_ARCHIVE" | tar -xz -C "$RUNNER_TEMP/cwtex"
       - name: Build packages

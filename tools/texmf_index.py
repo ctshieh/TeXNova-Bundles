@@ -71,7 +71,9 @@ def main():
         "",
         "## 來源與授權",
         "",
-        "- `cjk`、`arphic`：TeX Live tlnet 的原始檔案，未經修改（容器以 tlpdb 的 SHA-512 核對）。授權全文在各封存檔的 `LICENSES/`。",
+        "- `cjk`、`arphic`、`ulem`、`accents`、`bbold`、`bbold-type1`、`esint`、`esint-type1`、`stmaryrd`、`titlesec`、`wrapfig`："
+        "TeX Live tlnet 的原始檔案（含文件），未經修改（容器以 tlpdb 的 SHA-512 核對）。授權聲明在各套件的 README 與原始檔，"
+        "LPPL 全文在 `LICENSES/`。",
         "- `cwtex-q-*`：由 cwTeX Q v0.42 TTF（https://github.com/l10n-tw/cwtex-q-fonts-TTFs）轉成 Type 1，每個字族一個套件，"
         "共用檔在 `cwtex-q-base`。一般版字族（cwming 等）採 GPL-2.0 以上授權並附字型嵌入例外，套件內附來源 TTF；"
         "ZH 版字族（cwmingzh 等）採 OFL 1.1。轉換工具在 `cwtex-q-base`。",

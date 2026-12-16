@@ -13,7 +13,8 @@
 # Runs on macOS and Linux (GitHub Actions); needs python3 and rsync.
 #
 # Writes to OUTPUT_DIR:
-#   <package>-<version>.tar.xz for cjk, arphic, cwtex-q-base and
+#   <package>-<version>.tar.xz for cjk (+ulem), arphic, accents, bbold(+-type1),
+#       esint(+-type1), stmaryrd, titlesec, wrapfig, cwtex-q-base and
 #       cwtex-q-{ming,kai,hei,yuan,fangsong}, noto-cjk-tc: one directory <package>/ holding
 #       the texmf tree and manifest.json; reproducible (owner 0, fixed times,
 #       xz preset 9 in one thread); paths ASCII, '/', no links, unique when
@@ -54,7 +55,7 @@ sh "$here/build-texmf-gpl.sh" "$texlive" "$stage/trees" "$here/packages-cjk.txt"
 sh "$here/build-cwtexq-package.sh" "$cwtex/ttf" "$stage/trees"
 sh "$here/build-noto-cjk-package.sh" "$stage/trees"
 
-python3 -I - "$stage/trees" "$out" "$texlive" <<'EOF'
+TEXNOVA_TEXMF_TOOLS=$here python3 -I - "$stage/trees" "$out" "$texlive" <<'EOF'
 import hashlib, io, json, lzma, os, re, shutil, sys, tarfile
 
 trees, out, texlive = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -102,6 +103,66 @@ json.dump({"format": 1, "package": "arphic", "version": f"texlive-{release}-r{re
                              "sha256": hashlib.sha256(open(os.path.join(arphic, path), "rb").read()).hexdigest()} for path in files}},
           open(os.path.join(arphic, "manifest.json"), "w", encoding="utf-8"))
 
+# Other TeX Live packages, unmodified: run-time and doc files (the docs carry
+# each package's README and license statement), LICENSES/LPPL-1.3c.txt for the
+# LPPL ones (licenses/ beside this script, from TeX Live's latex base), and a
+# NOTICE. name: (title, summary, depends, license id)
+HERE = os.environ["TEXNOVA_TEXMF_TOOLS"]
+TEXLIVE = {
+    "accents": ("accents（多重重音）", "LaTeX 的 \\accentset 與多重重音。", [], "MIT"),
+    "bbold": ("bbold（黑板粗體）", "bbold 字型的 TFM、METAFONT 原始檔與 bbold.sty。", ["bbold-type1"], "BSD"),
+    "bbold-type1": ("bbold Type 1 字型", "bbold 的 Type 1 字型與 map，供 PDF 內嵌。", [], "LicenseRef-other-free"),
+    "esint": ("esint（積分符號）", "esint.sty 與 esint 字型的 TFM、METAFONT 原始檔。", ["esint-type1"], "LPPL-1.3c"),
+    "esint-type1": ("esint Type 1 字型", "esint 的 Type 1 字型與 map，供 PDF 內嵌。", [], "LicenseRef-public-domain"),
+    "stmaryrd": ("stmaryrd（St Mary Road 符號）", "stmaryrd.sty 與其字型（TFM、Type 1、map）。", [], "LPPL-1.3c"),
+    "titlesec": ("titlesec（章節標題）", "titlesec 與 titletoc。", [], "MIT"),
+    "wrapfig": ("wrapfig（文繞圖）", "wrapfig.sty。", [], "LPPL-1.3c"),
+    "ulem": ("ulem（底線與刪除線）", "ulem.sty，CJKfntef、CJKulem 會用到。", [], "LicenseRef-other-free"),
+}
+
+def tlpdb_files(name):
+    text = open(os.path.join(texlive, "tlpkg/texlive.tlpdb"), encoding="utf-8").read()
+    record = re.search(r"^name " + re.escape(name) + r"\n(.*?)(?:\n\n|\Z)", text, re.M | re.S).group(1)
+    files, inside = [], False
+    for line in record.split("\n"):
+        if line.startswith(("runfiles", "docfiles")):
+            inside = True
+        elif not line.startswith(" "):
+            inside = False
+        elif inside:
+            files.append(line.split()[0][len("texmf-dist/"):])
+    return files
+
+for name, (title, summary, depends, licence) in TEXLIVE.items():
+    release, revision, _ = tlpdb_record(name)
+    files = tlpdb_files(name)
+    root = os.path.join(trees, name)
+    shutil.rmtree(root, ignore_errors=True)
+    for path in files:
+        os.makedirs(os.path.dirname(os.path.join(root, path)), exist_ok=True)
+        shutil.copyfile(os.path.join(texlive, "texmf-dist", path), os.path.join(root, path))
+    readmes = sorted(path for path in files if path.startswith("doc/") and re.search(r"/README[^/]*$", path))
+    licence_files = list(readmes)
+    if licence == "LPPL-1.3c":
+        os.makedirs(os.path.join(root, "LICENSES"), exist_ok=True)
+        shutil.copyfile(os.path.join(HERE, "licenses/LPPL-1.3c.txt"), os.path.join(root, "LICENSES/LPPL-1.3c.txt"))
+        licence_files.insert(0, "LICENSES/LPPL-1.3c.txt")
+    with open(os.path.join(root, "NOTICE.txt"), "w", encoding="utf-8") as handle:
+        handle.write(f"""TeXNova {name}: TeX Live {release} package {name}, revision {revision}, unmodified.
+{len(files)} files (run-time and documentation). License: {licence}; the package's
+own statement is in its README and source files{", the LPPL text in LICENSES/LPPL-1.3c.txt" if licence == "LPPL-1.3c" else ""}.
+Complete package: https://ctan.org/pkg/{name}, TeX Live tlnet archive {name}.tar.xz r{revision}.
+""")
+    entries = {}
+    for directory, _, names in os.walk(root):
+        for entry in names:
+            full = os.path.join(directory, entry)
+            entries[os.path.relpath(full, root).replace(os.sep, "/")] = {
+                "size": os.path.getsize(full), "sha256": hashlib.sha256(open(full, "rb").read()).hexdigest()}
+    json.dump({"format": 1, "package": name, "version": f"texlive-{release}-r{revision}", "files": entries},
+              open(os.path.join(root, "manifest.json"), "w", encoding="utf-8"))
+    TEXLIVE[name] = (title, summary, depends, licence, licence_files)
+
 def sha256(path):
     digest = hashlib.sha256()
     with open(path, "rb") as handle:
@@ -137,6 +198,20 @@ META = {
     },
 
 }
+
+for name, (title, summary, depends, licence, licence_files) in TEXLIVE.items():
+    META[name] = {
+        "category": "latex",
+        "title": title,
+        "summary": summary + "原封不動取自 TeX Live。",
+        "depends": depends,
+        "provides": {"styles": sorted({os.path.basename(path)[:-4] for path in tlpdb_files(name) if path.endswith(".sty")})},
+        "licenses": [{"id": licence, "files": licence_files, "note": "未修改的 TeX Live 檔案；授權聲明見 README 與原始檔。"}],
+        "notice": "NOTICE.txt",
+        "source": {"url": f"https://ctan.org/pkg/{name}", "included": [], "note": "TeX Live tlnet 封存檔，版本見 NOTICE.txt。"},
+    }
+# CJKfntef and CJKulem need ulem.
+META["cjk"]["depends"] = ["ulem"]
 
 META["noto-cjk-tc"] = {
     "category": "cwtex",
@@ -194,7 +269,7 @@ def portable(paths):
         seen[path.lower()] = path
 
 index = []
-for name in ["cjk", "arphic", "cwtex-q-base"] + [f"cwtex-q-{family}" for family in CWTEX] + ["noto-cjk-tc"]:
+for name in ["cjk", "arphic", "cwtex-q-base"] + [f"cwtex-q-{family}" for family in CWTEX] + ["noto-cjk-tc"] + list(TEXLIVE):
     root = os.path.join(trees, name)
     manifest = json.load(open(os.path.join(root, "manifest.json"), encoding="utf-8"))
     assert manifest["package"] == name and manifest["format"] == 1
@@ -269,6 +344,7 @@ entries = [{
     "installedSize": entry["installedSize"], "files": entry["files"],
 } for entry in index]
 categories = [
+    {"id": "latex", "name": "LaTeX 套件與符號字型"},
     {"id": "cjk", "name": "文字與語言"},
     {"id": "cwtex", "name": "CJK／cwTeX 字型支援", "parentId": "cjk"},
 ]
