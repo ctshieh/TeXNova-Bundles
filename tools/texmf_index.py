@@ -1,21 +1,28 @@
 #!/usr/bin/env python3
 """Compare a fresh texmf-index.json with the published one; write PACKAGES.md.
 
-    texmf_index.py PUBLISHED_INDEX BUILT_INDEX OUTPUT_DIR
+    texmf_index.py PUBLISHED_INDEX BUILT_INDEX OUTPUT_DIR TAG
 
 BUILT_INDEX is the texmf-index.json written by
 tools/texmf/build-bundle-packages.sh (schemaVersion 1, categories, entries of
-kind "texmf"); PUBLISHED_INDEX the one on the texmf-v1 release (a missing
-file means none). Copies the built index to OUTPUT_DIR/texmf-index.json
-(compact), writes OUTPUT_DIR/PACKAGES.md, the public list of every package the
-release carries, and prints "changed=true|false" for $GITHUB_OUTPUT: true when
-any package's id, version or SHA-256 differs.
+kind "texmf"); PUBLISHED_INDEX the one on main, texmf/texmf-index.json (a
+missing file means none). TAG is the new immutable release, texmf-YYYY.MM.DD,
+that carries every archive.
 
-texmf-index.json sits beside the bundles' catalog.json, which it leaves alone.
+Writes OUTPUT_DIR/texmf-index.json (compact) with
+  - each entry's "url": https://github.com/ctshieh/TeXNova-Bundles/releases/download/TAG/<asset>
+  - "serial": YYYYMMDD00 from TAG, or one more than the published serial if
+    that is not smaller (the app refuses an index older than one it has seen),
+and OUTPUT_DIR/PACKAGES.md, the public list of every package. Prints
+"changed=true|false" for $GITHUB_OUTPUT: true when any package's id, version
+or SHA-256 differs.
 """
 
 import json
+import re
 import sys
+
+RELEASES = "https://github.com/ctshieh/TeXNova-Bundles/releases/download/"
 
 
 def size(count):
@@ -26,7 +33,9 @@ def size(count):
 
 
 def main():
-    published_path, built_path, out = sys.argv[1:4]
+    published_path, built_path, out, tag = sys.argv[1:5]
+    date = re.fullmatch(r"texmf-(\d{4})\.(\d{2})\.(\d{2})", tag)
+    assert date, f"tag {tag}: want texmf-YYYY.MM.DD"
     try:
         published = json.load(open(published_path, encoding="utf-8"))
     except FileNotFoundError:
@@ -35,6 +44,11 @@ def main():
     assert built["schemaVersion"] == 1 and all(e.get("kind") == "texmf" for e in built["entries"])
     old = {(e["id"], e["version"], e["sha256"]) for e in published["entries"]}
     new = {(e["id"], e["version"], e["sha256"]) for e in built["entries"]}
+    serial = max(int("".join(date.groups())) * 100, published.get("serial", 0) + 1)
+    for entry in built["entries"]:
+        assert "/" not in entry["asset"]
+        entry["url"] = RELEASES + tag + "/" + entry["asset"]
+    built = {"schemaVersion": 1, "serial": serial, "release": tag, **{k: v for k, v in built.items() if k != "schemaVersion"}}
     with open(f"{out}/texmf-index.json", "w", encoding="utf-8") as handle:
         json.dump(built, handle, ensure_ascii=False, separators=(",", ":"))
 
@@ -51,7 +65,8 @@ def main():
     lines = [
         "# TeXNova TeX 套件總表",
         "",
-        "這份總表列出 release `texmf-v1` 收錄的每一個 TeX 套件。`texmf-index.json` 列出同樣的內容，並由 `texmf-index.json.sig` 簽章"
+        f"這份總表列出 release `{tag}`（序號 {serial}）收錄的每一個 TeX 套件。main 分支的 `texmf/texmf-index.json` 列出同樣的內容，"
+        "並由 `texmf/texmf-index.json.sig` 簽章"
         "（RSA PKCS#1 v1.5 SHA-256，公開金鑰為 `bundle-trusted-public.pem`）。TeXNova（macOS、Windows、Linux）只安裝簽章有效、"
         "封存檔與其中每個檔案的 SHA-256 都相符的套件。封存檔為 `tar.xz`，內含一個 `<套件>/` 目錄（TDS 結構、ASCII 路徑、無連結）與 `manifest.json`。",
         "",
