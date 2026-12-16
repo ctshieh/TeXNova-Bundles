@@ -12,17 +12,20 @@
 # Runs on macOS and Linux (GitHub Actions); needs python3 and rsync.
 #
 # Writes to OUTPUT_DIR:
-#   cjk-<version>.tar.gz, arphic-<version>.tar.gz, cwtex-q-fonts-<version>.tar.gz
-#       one directory <package>/ holding the texmf tree and manifest.json,
-#       reproducible (owner 0, fixed times);
+#   <package>-<version>.tar.xz for cjk, arphic, cwtex-q-base and
+#       cwtex-q-{ming,kai,hei,yuan,fangsong}: one directory <package>/ holding
+#       the texmf tree and manifest.json; reproducible (owner 0, fixed times,
+#       xz preset 9 in one thread); paths ASCII, '/', no links, unique when
+#       case is ignored, so Windows, Linux and macOS install the same tree;
 #   index.json
 #       {format: 1, packages: [{name, version, title, summary, licenses,
 #        depends, provides, category, archive, archiveSize, archiveSha256,
 #        manifestSha256, installedSize, files}]}
-#   catalog-entries.json
-#       the same packages as TeXNova-Bundles catalog entries (kind "texmf",
-#       id, version, asset, bytes, sha256, category, ...), for its signed
-#       catalog.json.
+#   texmf-index.json
+#       the same packages as a TeXNova-Bundles index (schemaVersion 1,
+#       categories, entries of kind "texmf": id, version, asset, bytes,
+#       sha256, category, ...), unsigned; the release carries it with
+#       texmf-index.json.sig, next to (not inside) the bundles' catalog.json.
 #
 # manifest.json (format 1), inside each archive, as the app reads it
 # (macos/BundleManager.swift):
@@ -50,7 +53,7 @@ sh "$here/build-texmf-gpl.sh" "$texlive" "$stage/trees" "$here/packages-cjk.txt"
 sh "$here/build-cwtexq-package.sh" "$cwtex/ttf" "$stage/trees"
 
 python3 -I - "$stage/trees" "$out" "$texlive" <<'EOF'
-import gzip, hashlib, io, json, os, re, shutil, sys, tarfile
+import hashlib, io, json, lzma, os, re, shutil, sys, tarfile
 
 trees, out, texlive = sys.argv[1], sys.argv[2], sys.argv[3]
 
@@ -104,7 +107,6 @@ def sha256(path):
             digest.update(block)
     return digest.hexdigest()
 
-CWTEX_DOC = "doc/fonts/cwtex-q-fonts"
 META = {
     "cjk": {
         "category": "cjk",
@@ -131,31 +133,54 @@ META = {
         "source": {"url": "https://ctan.org/pkg/arphic", "included": [],
                    "note": "TeX Live tlnet 的 arphic 封存檔，版本見 NOTICE.txt。"},
     },
-    "cwtex-q-fonts": {
-        "category": "cwtex",
-        "title": "cwTeX Q 字型（cwming 等 CJKutf8 Type 1 字族）",
-        "summary": "明、楷、黑、圓、仿宋五款 cwTeX Q，供 CJKutf8 的 cwming／cwkai／cwhei／cwyuan／cwfangsong 與 ZH 版使用。",
-        "depends": ["cjk"],
-        "provides": {"families": ["cwming", "cwkai", "cwhei", "cwyuan", "cwfangsong",
-                                  "tnming", "tnkai", "tnhei", "tnyuan", "tnfangsong",
-                                  "cwmingzh", "cwkaizh", "cwheizh", "cwyuanzh", "cwfangsongzh",
-                                  "shenming", "shenhei", "shenfs"]},
-        "licenses": [
-            {"id": "GPL-2.0-or-later WITH font-embedding-exception",
-             "files": [CWTEX_DOC + "/license.txt", CWTEX_DOC + "/copying.txt"],
-             "note": "一般版五字族（cwming 等）。嵌入這些字型的文件不因此受 GPL 約束（copying.txt 的字型例外）。"},
-            {"id": "OFL-1.1", "files": [CWTEX_DOC + "/OFL.txt"],
-             "note": "ZH 版五字族（cwmingzh 等）。"},
-        ],
-        "notice": CWTEX_DOC + "/NOTICE.txt",
-        "source": {"url": "https://github.com/l10n-tw/cwtex-q-fonts-TTFs/releases/tag/v0.42",
-                   "included": [CWTEX_DOC + "/source", CWTEX_DOC + "/tool"],
-                   "note": "GPL 字型的來源 TTF 與轉換工具隨套件附上（GPL-2 第 3(a) 條）。"},
-    },
+
 }
 
+# cwTeX Q: a shared base and one package per family (build-cwtexq-package.sh).
+CWTEX = {"ming": "明體", "kai": "楷書", "hei": "黑體", "yuan": "圓體", "fangsong": "仿宋"}
+SHEN = {"ming": ["shenming"], "hei": ["shenhei"], "fangsong": ["shenfs"]}
+CWTEX_SOURCE = "https://github.com/l10n-tw/cwtex-q-fonts-TTFs/releases/tag/v0.42"
+META["cwtex-q-base"] = {
+    "category": "cwtex",
+    "title": "cwTeX Q 共用檔",
+    "summary": "cwTeX Q 各字族套件共用的說明與轉換工具；字型在 cwtex-q-ming 等字族套件。",
+    "depends": ["cjk"],
+    "provides": {},
+    "licenses": [{"id": "GPL-2.0-or-later", "files": ["doc/fonts/cwtex-q-fonts/license.txt", "doc/fonts/cwtex-q-fonts/copying.txt"],
+                  "note": "轉換工具是 GPL 字族對應原始碼的一部分。"}],
+    "notice": "doc/fonts/cwtex-q-fonts/NOTICE.txt",
+    "source": {"url": CWTEX_SOURCE, "included": ["doc/fonts/cwtex-q-fonts/tool"],
+               "note": "轉換工具與說明。"},
+}
+for family, title in CWTEX.items():
+    doc = f"doc/fonts/cwtex-q-{family}"
+    META[f"cwtex-q-{family}"] = {
+        "category": "cwtex",
+        "title": f"cwTeX Q {title}（cw{family}、cw{family}zh）",
+        "summary": f"CJKutf8 的 cw{family}（別名 tn{family}）與 ZH 版 cw{family}zh" +
+                   (f"（別名 {'、'.join(SHEN[family])}）" if family in SHEN else "") + "：Type 1 字型、TFM、.fd 與 map。",
+        "depends": ["cwtex-q-base"],
+        "provides": {"families": [f"cw{family}", f"tn{family}", f"cw{family}zh"] + SHEN.get(family, [])},
+        "licenses": [
+            {"id": "GPL-2.0-or-later WITH font-embedding-exception", "files": [doc + "/license.txt", doc + "/copying.txt"],
+             "note": f"cw{family}。嵌入這些字型的文件不因此受 GPL 約束（copying.txt 的字型例外）。"},
+            {"id": "OFL-1.1", "files": [doc + "/OFL.txt"], "note": f"cw{family}zh。"},
+        ],
+        "notice": doc + "/NOTICE.txt",
+        "source": {"url": CWTEX_SOURCE, "included": [doc + "/source"],
+                   "note": "GPL 字族的來源 TTF 隨套件附上（GPL-2 第 3(a) 條），轉換工具在 cwtex-q-base。"},
+    }
+
+def portable(paths):
+    """Paths every platform can hold: ASCII, '/', no '..', unique ignoring case."""
+    seen = {}
+    for path in paths:
+        assert path.isascii() and "\\" not in path and ".." not in path.split("/") and not path.startswith("/"), path
+        assert path.lower() not in seen, (path, seen.get(path.lower()))
+        seen[path.lower()] = path
+
 index = []
-for name in ("cjk", "arphic", "cwtex-q-fonts"):
+for name in ["cjk", "arphic", "cwtex-q-base"] + [f"cwtex-q-{family}" for family in CWTEX]:
     root = os.path.join(trees, name)
     manifest = json.load(open(os.path.join(root, "manifest.json"), encoding="utf-8"))
     assert manifest["package"] == name and manifest["format"] == 1
@@ -163,9 +188,12 @@ for name in ("cjk", "arphic", "cwtex-q-fonts"):
     on_disk = set()
     for directory, _, names in os.walk(root):
         for entry in names:
-            path = os.path.relpath(os.path.join(directory, entry), root)
+            full = os.path.join(directory, entry)
+            assert not os.path.islink(full), full
+            path = os.path.relpath(full, root).replace(os.sep, "/")
             if path != "manifest.json":
                 on_disk.add(path)
+    portable(on_disk)
     # The builders' MANIFEST.tsv is not in their manifest.json: list it too.
     if "MANIFEST.tsv" in on_disk and "MANIFEST.tsv" not in manifest["files"]:
         full = os.path.join(root, "MANIFEST.tsv")
@@ -184,11 +212,12 @@ for name in ("cjk", "arphic", "cwtex-q-fonts"):
     with open(os.path.join(root, "manifest.json"), "w", encoding="utf-8") as handle:
         json.dump(manifest, handle, indent=1, sort_keys=True, ensure_ascii=False)
         handle.write("\n")
-    archive = f"{name}-{manifest['version']}.tar.gz"
+    archive = f"{name}-{manifest['version']}.tar.xz"
     target = os.path.join(out, archive)
     partial = target + ".partial"
-    # Reproducible: sorted members, owner 0, one fixed time, gzip without a timestamp.
-    with open(partial, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, compresslevel=9) as packed, \
+    # Reproducible: sorted members, owner 0, one fixed time, xz preset 9 in
+    # one thread (Python's lzma), CRC64 as xz(1) writes it.
+    with open(partial, "wb") as raw, lzma.LZMAFile(raw, mode="wb", format=lzma.FORMAT_XZ, check=lzma.CHECK_CRC64, preset=9) as packed, \
             tarfile.open(fileobj=packed, mode="w", format=tarfile.PAX_FORMAT) as tar:
         for path in ["manifest.json"] + sorted(manifest["files"]):
             info = tar.gettarinfo(os.path.join(root, path), arcname=f"{name}/{path}")
@@ -216,16 +245,21 @@ with open(os.path.join(out, "index.json"), "w", encoding="utf-8") as handle:
     json.dump({"format": 1, "packages": index}, handle, indent=1, sort_keys=True, ensure_ascii=False)
     handle.write("\n")
 
-# The same packages as TeXNova-Bundles catalog entries (catalog.json schemaVersion 1).
-catalog = [{
+# The same packages as a TeXNova-Bundles index (catalog.json's schema), for
+# texmf-index.json and its signature.
+entries = [{
     "id": entry["name"], "version": entry["version"], "asset": entry["archive"], "bytes": entry["archiveSize"],
     "sha256": entry["archiveSha256"], "category": entry["category"], "kind": "texmf", "resourceAbi": 1,
     "title": entry["title"], "summary": entry["summary"], "licenses": entry["licenses"], "depends": entry["depends"],
     "provides": entry["provides"], "manifestSha256": entry["manifestSha256"],
     "installedSize": entry["installedSize"], "files": entry["files"],
 } for entry in index]
-with open(os.path.join(out, "catalog-entries.json"), "w", encoding="utf-8") as handle:
-    json.dump(catalog, handle, indent=1, ensure_ascii=False)
+categories = [
+    {"id": "cjk", "name": "文字與語言"},
+    {"id": "cwtex", "name": "CJK／cwTeX 字型支援", "parentId": "cjk"},
+]
+with open(os.path.join(out, "texmf-index.json"), "w", encoding="utf-8") as handle:
+    json.dump({"schemaVersion": 1, "categories": categories, "entries": entries}, handle, indent=1, ensure_ascii=False)
     handle.write("\n")
 EOF
 echo "$out/index.json"
