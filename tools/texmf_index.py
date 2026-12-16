@@ -75,6 +75,7 @@ def main():
         "- `cwtex-q-*`：由 cwTeX Q v0.42 TTF（https://github.com/l10n-tw/cwtex-q-fonts-TTFs）轉成 Type 1，每個字族一個套件，"
         "共用檔在 `cwtex-q-base`。一般版字族（cwming 等）採 GPL-2.0 以上授權並附字型嵌入例外，套件內附來源 TTF；"
         "ZH 版字族（cwmingzh 等）採 OFL 1.1。轉換工具在 `cwtex-q-base`。",
+        "- `noto-cjk-tc`：notofonts/noto-cjk 標籤 Serif2.003、Sans2.004 的靜態 OTF（Regular、Bold），未修改，OFL 1.1。",
         "- 每個封存檔都附 `manifest.json`（每個檔案的大小與 SHA-256）和 `NOTICE.txt`。",
         "",
     ]

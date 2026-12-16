@@ -8,12 +8,13 @@
 # ARPHICPL.txt (an installed TeX Live, or one made by
 # fetch-texlive-packages.sh from tlnet). CWTEX_DIR is the unpacked
 # cwtex-q-fonts-TTFs v0.42 release (ttf/, copying.txt, license.txt,
-# OFL.txt, README.md), converted by build-cwtexq-package.sh.
+# OFL.txt, README.md), converted by build-cwtexq-package.sh. noto-cjk-tc is
+# downloaded by build-noto-cjk-package.sh (NOTO_CJK_DIR: files already here).
 # Runs on macOS and Linux (GitHub Actions); needs python3 and rsync.
 #
 # Writes to OUTPUT_DIR:
 #   <package>-<version>.tar.xz for cjk, arphic, cwtex-q-base and
-#       cwtex-q-{ming,kai,hei,yuan,fangsong}: one directory <package>/ holding
+#       cwtex-q-{ming,kai,hei,yuan,fangsong}, noto-cjk-tc: one directory <package>/ holding
 #       the texmf tree and manifest.json; reproducible (owner 0, fixed times,
 #       xz preset 9 in one thread); paths ASCII, '/', no links, unique when
 #       case is ignored, so Windows, Linux and macOS install the same tree;
@@ -51,6 +52,7 @@ trap 'rm -rf -- "$stage"' EXIT
 
 sh "$here/build-texmf-gpl.sh" "$texlive" "$stage/trees" "$here/packages-cjk.txt" cjk
 sh "$here/build-cwtexq-package.sh" "$cwtex/ttf" "$stage/trees"
+sh "$here/build-noto-cjk-package.sh" "$stage/trees"
 
 python3 -I - "$stage/trees" "$out" "$texlive" <<'EOF'
 import hashlib, io, json, lzma, os, re, shutil, sys, tarfile
@@ -136,6 +138,18 @@ META = {
 
 }
 
+META["noto-cjk-tc"] = {
+    "category": "cwtex",
+    "title": "Noto Serif／Sans CJK TC（XeLaTeX）",
+    "summary": "思源宋體與思源黑體繁中版的 Regular 與 Bold，靜態 OpenType，供 XeLaTeX（fontspec、xeCJK）使用；未修改。",
+    "depends": [],
+    "provides": {"families": ["Noto Serif CJK TC", "Noto Sans CJK TC"]},
+    "licenses": [{"id": "OFL-1.1", "files": ["doc/fonts/noto-cjk-tc/LICENSE"], "note": "未修改的 Noto CJK 字型。"}],
+    "notice": "doc/fonts/noto-cjk-tc/NOTICE.txt",
+    "source": {"url": "https://github.com/notofonts/noto-cjk", "included": [],
+               "note": "標籤 Serif2.003、Sans2.004 的 OTF，SHA-256 見 NOTICE.txt。"},
+}
+
 # cwTeX Q: a shared base and one package per family (build-cwtexq-package.sh).
 CWTEX = {"ming": "明體", "kai": "楷書", "hei": "黑體", "yuan": "圓體", "fangsong": "仿宋"}
 SHEN = {"ming": ["shenming"], "hei": ["shenhei"], "fangsong": ["shenfs"]}
@@ -180,7 +194,7 @@ def portable(paths):
         seen[path.lower()] = path
 
 index = []
-for name in ["cjk", "arphic", "cwtex-q-base"] + [f"cwtex-q-{family}" for family in CWTEX]:
+for name in ["cjk", "arphic", "cwtex-q-base"] + [f"cwtex-q-{family}" for family in CWTEX] + ["noto-cjk-tc"]:
     root = os.path.join(trees, name)
     manifest = json.load(open(os.path.join(root, "manifest.json"), encoding="utf-8"))
     assert manifest["package"] == name and manifest["format"] == 1
