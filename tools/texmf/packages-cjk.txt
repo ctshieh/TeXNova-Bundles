@@ -1,0 +1,5 @@
+# The CJK macro package (CJK.sty, CJKutf8.sty and their support files) for
+# the Bundle Manager, unmodified, built with
+#   sh build-texmf-gpl.sh TEXLIVE_ROOT OUTPUT_DIR packages-cjk.txt cjk
+# and installed as ~/Library/Application Support/TeXNova/texmf/cjk/.
+cjk	Werner Lemberg and contributors	doc/latex/cjk/doc/COPYING	tex/latex/cjk/texinput/CJK.sty

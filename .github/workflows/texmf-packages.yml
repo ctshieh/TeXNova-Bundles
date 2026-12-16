@@ -1,0 +1,85 @@
+name: TeX packages (cjk, arphic, cwtex-q-fonts)
+# Every three months, and on demand: rebuild the TeXNova Bundle Manager's
+# texmf packages from their upstream sources (TeX Live tlnet, checked against
+# the tlpdb's SHA-512; cwTeX Q v0.42, checked by the converter against its
+# TTFs' SHA-256), merge them into the latest release's catalog and, when a
+# package changed:
+# - with the TEXNOVA_BUNDLE_SIGNING_KEY secret: sign catalog.json, publish a
+#   release with every asset the catalog lists, and commit PACKAGES.md;
+# - without it: keep the unsigned candidate as a workflow artifact.
+on:
+  schedule:
+    - cron: '41 4 7 1,4,7,10 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: texmf-packages
+  cancel-in-progress: false
+env:
+  TLNET: https://mirrors.mit.edu/CTAN/systems/texlive/tlnet
+  CWTEXQ_ARCHIVE: https://github.com/l10n-tw/cwtex-q-fonts-TTFs/archive/refs/tags/v0.42.tar.gz
+  HAS_SIGNING_KEY: ${{ secrets.TEXNOVA_BUNDLE_SIGNING_KEY != '' }}
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch upstream sources
+        run: |
+          sh tools/texmf/fetch-texlive-packages.sh "$RUNNER_TEMP/texlive" cjk arphic arphic-ttf
+          mkdir "$RUNNER_TEMP/cwtex"
+          curl -fsSL "$CWTEXQ_ARCHIVE" | tar -xz -C "$RUNNER_TEMP/cwtex"
+      - name: Build packages
+        env:
+          CWTEXQ_TOOL: ${{ github.workspace }}/tools/texmf/cwtexq-type1.py
+          CWTEXQ_NOTES: ${{ github.workspace }}/tools/texmf/cwtexq-fonts.md
+        run: |
+          sh tools/texmf/build-bundle-packages.sh "$RUNNER_TEMP/texlive" "$RUNNER_TEMP/cwtex/cwtex-q-fonts-TTFs-0.42" out
+      - name: Merge with the published catalog
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir published
+          tag=$(gh release view --json tagName --jq .tagName)
+          gh release download "$tag" --dir published
+          release=texmf-$(date -u +%Y%m%d)
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          python3 tools/merge_catalog.py published/catalog.json out/catalog-entries.json out "$release" >> "$GITHUB_OUTPUT"
+      - name: Sign and publish
+        if: steps.merge.outputs.changed == 'true' && env.HAS_SIGNING_KEY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNING_KEY: ${{ secrets.TEXNOVA_BUNDLE_SIGNING_KEY }}
+          RELEASE: ${{ steps.merge.outputs.release }}
+        run: |
+          key=$RUNNER_TEMP/signing.pem
+          (umask 077 && printf '%s\n' "$SIGNING_KEY" > "$key")
+          openssl dgst -sha256 -sign "$key" -out "$RUNNER_TEMP/catalog.sig" out/catalog.json
+          rm -f "$key"
+          # The key must be the one TeXNova trusts.
+          openssl dgst -sha256 -verify bundle-trusted-public.pem -signature "$RUNNER_TEMP/catalog.sig" out/catalog.json
+          base64 -w0 "$RUNNER_TEMP/catalog.sig" > out/catalog.json.sig
+          # Every asset the catalog lists: the new archives and the earlier ones.
+          assets=$(python3 -c 'import json; print("\n".join(e["asset"] for e in json.load(open("out/catalog.json"))["entries"]))')
+          for asset in $assets; do
+            [ -f "out/$asset" ] || cp "published/$asset" "out/$asset"
+          done
+          (cd out && sha256sum $assets catalog.json catalog.json.sig PACKAGES.md > SHA256SUMS)
+          gh release create "$RELEASE" --title "TeXNova Bundles $RELEASE" --notes-file out/PACKAGES.md \
+            out/catalog.json out/catalog.json.sig out/PACKAGES.md out/SHA256SUMS $(for asset in $assets; do echo "out/$asset"; done)
+          cp out/PACKAGES.md PACKAGES.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add PACKAGES.md
+          git diff --cached --quiet || { git commit -m "PACKAGES.md for $RELEASE"; git push; }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.merge.outputs.changed == 'true' && env.HAS_SIGNING_KEY != 'true'
+        with:
+          name: unsigned-texmf-candidate
+          path: |
+            out/*.tar.gz
+            out/catalog.json
+            out/PACKAGES.md
+          retention-days: 30
