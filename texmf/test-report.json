@@ -1,0 +1,1992 @@
+{
+ "app": "6a64b2d1c58376eb1842cfcdaf54a972f4935fd3",
+ "bundles": {
+  "08f648c83d6da99ad314a225a12a8441ad53e3e5573b23504012736759e05c2b": {
+   "archive": "fonts-cwtex-q-0.42-2.tar.xz",
+   "bundle": "fonts-cwtex-q",
+   "bytes": 121962104,
+   "contains": [
+    "cwtex-q-fonts",
+    "cwtex-q-base",
+    "cwtex-q-ming",
+    "cwtex-q-kai",
+    "cwtex-q-hei",
+    "cwtex-q-yuan",
+    "cwtex-q-fangsong"
+   ],
+   "depends": [
+    "cjk-pdflatex"
+   ],
+   "files": 2221,
+   "installedSize": 207277041,
+   "pass": true,
+   "results": [
+    {
+     "status": "PASS",
+     "test": "archive",
+     "why": "size, SHA-256 and every file of cjk-pdflatex, fonts-cwtex-q match"
+    },
+    {
+     "status": "PASS",
+     "test": "app",
+     "why": "PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming fonts-cwtex-q; no substitute PDF | PASS confirmation lists cjk-pdflatex → fonts-cwtex-q: cwTeX Q 字型（繁體中文）（fonts-cwtex-q 0.42-2，下載 122 MB，安裝後 207.3 MB；GPL-2.0-or-later、GPL-2.0-or-later WITH font-embedding-exception、OFL-1.1） / 一併安裝（相依套件）：cjk-pdflatex / pdfLaTeX 中日韓文支援（cjk-pdflatex texlive-2026-r60865-r15878，下載 27.4 MB，安裝後 32.8 MB；Arphic-1999、GPL-2.0-or-later） / 共 2 個套件，下載 149.4 MB，安裝後 240.1 MB。來源：smoke | PASS asked first; installed cjk-pdflatex, fonts-cwtex-q from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming fonts-cwtex-q; no substitute PDF | PASS confirmation lists cjk-pdflatex → fonts-cwtex-q: cwTeX Q 字型（繁體中文）（fonts-cwtex-q 0.42-2，下載 122 MB，安裝後 207.3 MB；GPL-2.0-or-later、GPL-2.0-or-later WITH font-embedding-exception、OFL-1.1） / 一併安裝（相依套件）：cjk-pdflatex / pdfLaTeX 中日韓文支援（cjk-pdflatex texlive-2026-r60865-r15878，下載 27.4 MB，安裝後 32.8 MB；Arphic-1999、GPL-2.0-or-later） / 共 2 個套件，下載 149.4 MB，安裝後 240.1 MB。來源：smoke | PASS asked first; installed cjk-pdflatex, fonts-cwtex-q from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS pages: 1 | PASS fonts: 109 fonts, the same"
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "sha256": "6c40277a4c7b899c728a164e77b5c71d61814a96a3e027145bd29ef3b7a48a60",
+     "status": "PASS",
+     "test": "document fonts-cwtex-q.tex",
+     "why": ""
+    }
+   ],
+   "summary": {
+    "FAIL": 0,
+    "PASS": 3,
+    "skipped": 0
+   },
+   "version": "0.42-2"
+  },
+  "59e854f1b849bb972da59bb947d4dbace4f4f834ece2dd525115027baccde5af": {
+   "archive": "fonts-noto-cjk-tc-sans2.004-serif2.003.tar.xz",
+   "bundle": "fonts-noto-cjk-tc",
+   "bytes": 54428072,
+   "contains": [
+    "noto-cjk-tc"
+   ],
+   "depends": [],
+   "files": 6,
+   "installedSize": 83504220,
+   "pass": true,
+   "results": [
+    {
+     "status": "PASS",
+     "test": "archive",
+     "why": "size, SHA-256 and every file of fonts-noto-cjk-tc match"
+    },
+    {
+     "status": "PASS",
+     "test": "app",
+     "why": "PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming fonts-noto-cjk-tc; no substitute PDF | PASS confirmation lists fonts-noto-cjk-tc: Noto CJK 繁中字型（XeLaTeX）（fonts-noto-cjk-tc sans2.004-serif2.003，下載 54.4 MB，安裝後 83.5 MB；OFL-1.1） / 共 1 個套件，下載 54.4 MB，安裝後 83.5 MB。來源：smoke | PASS asked first; installed fonts-noto-cjk-tc from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming fonts-noto-cjk-tc; no substitute PDF | PASS confirmation lists fonts-noto-cjk-tc: Noto CJK 繁中字型（XeLaTeX）（fonts-noto-cjk-tc sans2.004-serif2.003，下載 54.4 MB，安裝後 83.5 MB；OFL-1.1） / 共 1 個套件，下載 54.4 MB，安裝後 83.5 MB。來源：smoke | PASS asked first; installed fonts-noto-cjk-tc from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS pages: 1 | PASS fonts: 11 fonts, the same"
+    },
+    {
+     "engine": "xelatex",
+     "pages": 1,
+     "sha256": "0a6a21cfea64b6e16d5eddfc57c409dd26181c21c23c5ba3d4fb4b6f8b11609d",
+     "status": "PASS",
+     "test": "document fonts-noto-cjk-tc.tex",
+     "why": ""
+    }
+   ],
+   "summary": {
+    "FAIL": 0,
+    "PASS": 3,
+    "skipped": 0
+   },
+   "version": "sans2.004-serif2.003"
+  },
+  "6b8387873e4a5128fde58984ff71d65833b2b3ce8324996a8b8c712ae60eea88": {
+   "archive": "publishing-texlive-2026-c6ca68866f22.tar.xz",
+   "bundle": "publishing",
+   "bytes": 261700,
+   "contains": [
+    "a0poster",
+    "aastex",
+    "achemso",
+    "apa7",
+    "apacite",
+    "currvita",
+    "draftwatermark",
+    "endfloat",
+    "epsf",
+    "everypage",
+    "mciteplus",
+    "mnras",
+    "moderntimeline",
+    "sttools",
+    "tikzposter"
+   ],
+   "depends": [
+    "fonts-text"
+   ],
+   "files": 163,
+   "installedSize": 2319505,
+   "pass": true,
+   "results": [
+    {
+     "status": "PASS",
+     "test": "archive",
+     "why": "size, SHA-256 and every file of fonts-text, publishing match"
+    },
+    {
+     "status": "PASS",
+     "test": "app",
+     "why": "PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming publishing; no substitute PDF | PASS confirmation lists fonts-text → publishing: 期刊、海報與履歷文件類別（publishing texlive-2026-c6ca68866f22，下載 262 KB，安裝後 2.3 MB；gpl、lppl1.2、lppl1.3、lppl1.3c、lppl1.3c other-free、pd） / 一併安裝（相依套件）：fonts-text / pdfLaTeX 內文字型（fonts-text texlive-2026-9e77414d93f4，下載 102.8 MB，安裝後 314.3 MB；apache2 lppl1.3c、apache2 ofl lppl、gfl、gpl、gpl ofl lppl、lppl、lppl gpl、lppl1、lppl1.3、lppl1.3 gfl、lppl1.3c、lppl1.3c ofl、ofl lppl、ofl lppl1.3、ofl lppl1.3c、other-free） / 共 2 個套件，下載 103 MB，安裝後 316.6 MB。來源：smoke | PASS asked first; installed fonts-text, publishing from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming publishing; no substitute PDF | PASS confirmation lists fonts-text → publishing: 期刊、海報與履歷文件類別（publishing texlive-2026-c6ca68866f22，下載 262 KB，安裝後 2.3 MB；gpl、lppl1.2、lppl1.3、lppl1.3c、lppl1.3c other-free、pd） / 一併安裝（相依套件）：fonts-text / pdfLaTeX 內文字型（fonts-text texlive-2026-9e77414d93f4，下載 102.8 MB，安裝後 314.3 MB；apache2 lppl1.3c、apache2 ofl lppl、gfl、gpl、gpl ofl lppl、lppl、lppl gpl、lppl1、lppl1.3、lppl1.3 gfl、lppl1.3c、lppl1.3c ofl、ofl lppl、ofl lppl1.3、ofl lppl1.3c、other-free） / 共 2 個套件，下載 103 MB，安裝後 316.6 MB。來源：smoke | PASS asked first; installed fonts-text, publishing from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS pages: 1 | PASS fonts: 15 fonts, the same"
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load a0poster.cls",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load a0size.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load aastex701.cls",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load achemso.cls",
+     "why": "pdflatex refuses it: LaTeX manual or LaTeX Companion for explanation. Type H <return> for immediate help. ... l.2 \\begin{document} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-achemso.log."
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load achemso.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load natmove.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load apa7.cls",
+     "why": "pdflatex refuses it: (version 2006.09.02).] ) (/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) ! Undefined control sequence. <inserted text> \\protect \\scriptsize \\@shorttitle l.4 \\end{document} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-apa7.log."
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load apacdoc.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load apacite.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load currvita.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load draftwatermark-2x.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load draftwatermark.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load endfloat.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load everypage-1x.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load everypage.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load mciteplus.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load mnras.cls",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load moderntimeline.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load cuted.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load floatpag.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load flushend.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load stabular.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load stfloats.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tikzposter.cls",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "sha256": "3c4f3435e7a29391c11ae00dd68267fe13d5361951f2ac2851d592104ce82e3b",
+     "status": "PASS",
+     "test": "document publishing.tex",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "sha256": "c3e6d71727212e19d8d00357d8e3f6a762dbb69bf1f1d1e65512543121cf2482",
+     "status": "PASS",
+     "test": "document publishing-poster.tex",
+     "why": ""
+    }
+   ],
+   "summary": {
+    "FAIL": 0,
+    "PASS": 26,
+    "skipped": 2
+   },
+   "version": "texlive-2026-c6ca68866f22"
+  },
+  "765f7a789dbb45aaba331afb089154e75bf33e759459aa00c69b767b4b3b305f": {
+   "archive": "math-symbols-texlive-2026-cf748e923448.tar.xz",
+   "bundle": "math-symbols",
+   "bytes": 7829544,
+   "contains": [
+    "bbold",
+    "bbold-type1",
+    "bboldx",
+    "cases",
+    "dsserif",
+    "fdsymbol",
+    "mathabx-type1",
+    "mathalpha",
+    "mnsymbol",
+    "pxtxalfa",
+    "was",
+    "wasy-type1"
+   ],
+   "depends": [],
+   "files": 519,
+   "installedSize": 10676942,
+   "pass": true,
+   "results": [
+    {
+     "status": "PASS",
+     "test": "archive",
+     "why": "size, SHA-256 and every file of math-symbols match"
+    },
+    {
+     "status": "PASS",
+     "test": "app",
+     "why": "PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming math-symbols; no substitute PDF | PASS confirmation lists math-symbols: 數學符號與單位（math-symbols texlive-2026-cf748e923448，下載 7.8 MB，安裝後 10.7 MB；bsd、lppl、lppl1.3c、ofl lppl1.3、ofl lppl1.3c、other-free、pd） / 共 1 個套件，下載 7.8 MB，安裝後 10.7 MB。來源：smoke | PASS asked first; installed math-symbols from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming math-symbols; no substitute PDF | PASS confirmation lists math-symbols: 數學符號與單位（math-symbols texlive-2026-cf748e923448，下載 7.8 MB，安裝後 10.7 MB；bsd、lppl、lppl1.3c、ofl lppl1.3、ofl lppl1.3c、other-free、pd） / 共 1 個套件，下載 7.8 MB，安裝後 10.7 MB。來源：smoke | PASS asked first; installed math-symbols from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS pages: 1 | PASS fonts: 16 fonts, the same"
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load bbold.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load bboldx.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load cases.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load dsserif.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load fdsymbol.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load mathalfa.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load mathalpha.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load MnSymbol.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load px-ds.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load pxtx-cal.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load pxtx-frak.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tx-ds.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tx-of.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load icomma.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load upgreek.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "sha256": "d72fd16437b04b0b070680707bffb2cc79bfb26b6f6771973059918d16b38ed0",
+     "status": "PASS",
+     "test": "document math-symbols.tex",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "sha256": "b2ac18feafce85d59842b7108768a28211ac84b501e0ffea88cf3f4617f23c5f",
+     "status": "PASS",
+     "test": "document math-alphabets.tex",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "sha256": "6d95c5690a89f2d955143712940496c295c8e79f87432a8e2cd8b87d477a1c7f",
+     "status": "PASS",
+     "test": "document math-mnsymbol.tex",
+     "why": ""
+    }
+   ],
+   "summary": {
+    "FAIL": 0,
+    "PASS": 20,
+    "skipped": 0
+   },
+   "version": "texlive-2026-cf748e923448"
+  },
+  "89f1257275a61890bb32b47fba46da57e14a417a8071c9b4b6a6ee2166bfda93": {
+   "archive": "graphics-texlive-2026-ef342c498451.tar.xz",
+   "bundle": "graphics",
+   "bytes": 789052,
+   "contains": [
+    "capt-of",
+    "filemod",
+    "gincltex",
+    "pgf-pie",
+    "pgfornament",
+    "preview",
+    "smartdiagram",
+    "standalone",
+    "tikz-dependency",
+    "tikz-network",
+    "tikz-qtree",
+    "tikzpeople",
+    "tikzsymbols",
+    "tkz-euclide"
+   ],
+   "depends": [],
+   "files": 421,
+   "installedSize": 3135223,
+   "pass": true,
+   "results": [
+    {
+     "status": "PASS",
+     "test": "archive",
+     "why": "size, SHA-256 and every file of graphics match"
+    },
+    {
+     "status": "PASS",
+     "test": "app",
+     "why": "PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming graphics; no substitute PDF | PASS confirmation lists graphics: 繪圖與圖表（graphics texlive-2026-ef342c498451，下載 789 KB，安裝後 3.1 MB；gpl、gpl2 lppl1.3c、gpl3、gpl3+、lppl1.3、lppl1.3c、lppl1.3c gpl2） / 共 1 個套件，下載 789 KB，安裝後 3.1 MB。來源：smoke | PASS asked first; installed graphics from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming graphics; no substitute PDF | PASS confirmation lists graphics: 繪圖與圖表（graphics texlive-2026-ef342c498451，下載 789 KB，安裝後 3.1 MB；gpl、gpl2 lppl1.3c、gpl3、gpl3+、lppl1.3、lppl1.3c、lppl1.3c gpl2） / 共 1 個套件，下載 789 KB，安裝後 3.1 MB。來源：smoke | PASS asked first; installed graphics from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS pages: 1 | PASS fonts: 4 fonts, the same"
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load capt-of.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load filemod-expmin.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load filemod.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load gincltex.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load pgf-pie.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load pgfornament.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tikzrput.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load preview.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load smartdiagram.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load standalone.cls",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load standalone.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tikz-dependency.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tikz-network.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load pgfsubpic.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load pgftree.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tikz-qtree-compat.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tikz-qtree.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.alice.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.alice.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {details} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.alice.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.bob.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.bob.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {pearls} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.bob.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.bride.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.bride.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {pearls} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.bride.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.builder.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.builder.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {trousers} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.builder.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.businessman.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.businessman.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {tie} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.businessman.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.charlie.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.charlie.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {buttons} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.charlie.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.chef.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.chef.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {details} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.chef.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.conductor.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.conductor.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {hatshield} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.conductor.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.cowboy.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.cowboy.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {vest} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.cowboy.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.criminal.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.criminal.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {details} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.criminal.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.dave.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.dave.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {tie} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.dave.log."
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tikzpeople.shape.devil.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.duck.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.duck.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {bill} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.duck.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.graduate.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.graduate.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {stripes} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.graduate.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.groom.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.groom.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {tie} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.groom.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.guard.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.guard.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {details} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.guard.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.jester.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.jester.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {details} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.jester.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.judge.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.judge.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {hairshadow} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.judge.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.maninblack.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.maninblack.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {tie} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.maninblack.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.mexican.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.mexican.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {ringtop} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.mexican.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.nun.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.nun.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {plaid} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.nun.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.nurse.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.nurse.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {badge} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.nurse.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.physician.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.physician.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {stethoscope} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.physician.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.pilot.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.pilot.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {details} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.pilot.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.police.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.police.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {hatshield} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.police.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.priest.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.priest.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {collar} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.priest.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.sailor.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.sailor.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {details} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.sailor.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.santa.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.santa.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {details} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.santa.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load tikzpeople.shape.surgeon.sty",
+     "why": "pdflatex refuses it: 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/graphics/texmf/gr aphics/tex/latex/tikzpeople/tikzpeople.shape.surgeon.sty ! Undefined control sequence. l.16 \\tikzpeople@addcolorkey {mask} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-tikzpeople.shape.surgeon.log."
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tikzpeople.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tikzsymbols.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tkz-euclide.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "sha256": "79c45e3ad3b698ff2db819f7b2ae029c9a2e3f90928011752f79bb9cd2a9e62a",
+     "status": "PASS",
+     "test": "document graphics.tex",
+     "why": ""
+    }
+   ],
+   "summary": {
+    "FAIL": 0,
+    "PASS": 24,
+    "skipped": 28
+   },
+   "version": "texlive-2026-ef342c498451"
+  },
+  "94979130ceed2172c12be52819c13502f20cb9a84a127836e8597ab183bd89fe": {
+   "archive": "presentation-texlive-2026-cd151d6ac875.tar.xz",
+   "bundle": "presentation",
+   "bytes": 7099736,
+   "contains": [
+    "appendixnumberbeamer",
+    "beamertheme-saintpetersburg",
+    "beamertheme-trigon",
+    "sourcesans"
+   ],
+   "depends": [
+    "fonts-extra",
+    "fonts-text"
+   ],
+   "files": 1759,
+   "installedSize": 20079501,
+   "pass": true,
+   "results": [
+    {
+     "status": "PASS",
+     "test": "archive",
+     "why": "size, SHA-256 and every file of fonts-extra, fonts-text, presentation match"
+    },
+    {
+     "status": "PASS",
+     "test": "app",
+     "why": "PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming presentation; no substitute PDF | PASS confirmation lists fonts-extra → fonts-text → presentation: Beamer 佈景主題（presentation texlive-2026-cd151d6ac875，下載 7.1 MB，安裝後 20.1 MB；cc-by-sa-4、gpl3、lppl1.3c、ofl lppl1.3） / 一併安裝（相依套件）：fonts-extra、fonts-text / 額外字型（fonts-extra texlive-2026-beb191640f75，下載 64.9 MB，安裝後 76.6 MB；lppl） / pdfLaTeX 內文字型（fonts-text texlive-2026-9e77414d93f4，下載 102.8 MB，安裝後 314.3 MB；apache2 lppl1.3c、apache2 ofl lppl、gfl、gpl、gpl ofl lppl、lppl、lppl gpl、lppl1、lppl1.3、lppl1.3 gfl、lppl1.3c、lppl1.3c ofl、ofl lppl、ofl lppl1.3、ofl lppl1.3c、other-free） / 共 3 個套件，下載 174.7 MB，安裝後 411 MB。來源：smoke | PASS asked first; installed fonts-extra, fonts-text, presentation from the index | PASS recompiled after the install: 4 page(s), gen2.pdf written | PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming presentation; no substitute PDF | PASS confirmation lists fonts-extra → fonts-text → presentation: Beamer 佈景主題（presentation texlive-2026-cd151d6ac875，下載 7.1 MB，安裝後 20.1 MB；cc-by-sa-4、gpl3、lppl1.3c、ofl lppl1.3） / 一併安裝（相依套件）：fonts-extra、fonts-text / 額外字型（fonts-extra texlive-2026-beb191640f75，下載 64.9 MB，安裝後 76.6 MB；lppl） / pdfLaTeX 內文字型（fonts-text texlive-2026-9e77414d93f4，下載 102.8 MB，安裝後 314.3 MB；apache2 lppl1.3c、apache2 ofl lppl、gfl、gpl、gpl ofl lppl、lppl、lppl gpl、lppl1、lppl1.3、lppl1.3 gfl、lppl1.3c、lppl1.3c ofl、ofl lppl、ofl lppl1.3、ofl lppl1.3c、other-free） / 共 3 個套件，下載 174.7 MB，安裝後 411 MB。來源：smoke | PASS asked first; installed fonts-extra, fonts-text, presentation from the index | PASS recompiled after the install: 4 page(s), gen2.pdf written | PASS pages: 4 | PASS fonts: 5 fonts, the same"
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load appendixnumberbeamer.sty",
+     "why": "pdflatex refuses it: article 2025/01/22 v1.4n Standard LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/presentation/texm f/presentation/tex/latex/appendixnumberbeamer/appendixnumberbeamer.sty ! Undefined control sequence. l.32 \\mode ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-appendixnumberbeamer.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load beamercolorthemeSaintPetersburg.sty",
+     "why": "pdflatex refuses it: (/usr/local/texlive/2026/texmf-dist/tex/latex/beamer/beamercolorthemedefault.st y) (/usr/local/texlive/2026/texmf-dist/tex/latex/beamer/beamerinnerthemedefault.st y) (/usr/local/texlive/2026/texmf-dist/tex/latex/beamer/beamerouterthemedefault.st y))) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/presentation/texm f/presentation/tex/latex/beamertheme-saintpetersburg/beamercolorthemeSaintPeter sburg.sty ! Undefined control sequence. l.82 \\if@spbuPoster % ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-beamercolorthemeSaintPetersburg.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load beamerfontthemeSaintPetersburg.sty",
+     "why": "pdflatex refuses it: (/usr/local/texlive/2026/texmf-dist/tex/generic/xkeyval/xkvutils.tex))) (/usr/local/texlive/2026/texmf-dist/tex/latex/base/textcomp.sty) (/usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/presentation/texm f/fonts-text/tex/latex/fontaxes/fontaxes.sty (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/presentation/texm f/fonts-text/tex/latex/figureversions/figureversions.sty))) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/presentation/texm f/fonts-text/tex/latex/opensans/opensans.sty) ! Undefined control sequence. l.48 \\setmainfont [ ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-beamerfontthemeSaintPetersburg.log."
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load beamerthemeSaintPetersburg.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load beamercolorthemetrigon.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load beamerfontthemetrigon.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load beamerinnerthemetrigon.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load beamerouterthemetrigon.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load beamerthemetrigon.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load sourcesans-type1-autoinst.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load sourcesans.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load sourcesanspro.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 4,
+     "sha256": "7bdf4ab82b7cb543d95e95a2af90395d2485850574b5635c666356d5b0219f0d",
+     "status": "PASS",
+     "test": "document presentation.tex",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 2,
+     "sha256": "12f8a6e0d26574db3e19a0622ed02a9a9f8ca9575e0ccb2f8f3047fddf9fb3d8",
+     "status": "PASS",
+     "test": "document presentation-saintpetersburg.tex",
+     "why": ""
+    }
+   ],
+   "summary": {
+    "FAIL": 0,
+    "PASS": 13,
+    "skipped": 3
+   },
+   "version": "texlive-2026-cd151d6ac875"
+  },
+  "98646dd81184025149af58d4da8aff209947945b234daf2091bdb87dacf17c3c": {
+   "archive": "exercises-texlive-2026-c0bd2b17f05d.tar.xz",
+   "bundle": "exercises",
+   "bytes": 148344,
+   "contains": [
+    "acro",
+    "answers",
+    "cnltx",
+    "embrac",
+    "exercise",
+    "fnpct",
+    "idxcmds",
+    "probsoln",
+    "xsim"
+   ],
+   "depends": [
+    "fonts-text",
+    "layout"
+   ],
+   "files": 38,
+   "installedSize": 972662,
+   "pass": true,
+   "results": [
+    {
+     "status": "PASS",
+     "test": "archive",
+     "why": "size, SHA-256 and every file of fonts-text, layout, exercises match"
+    },
+    {
+     "status": "PASS",
+     "test": "app",
+     "why": "PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming exercises; no substitute PDF | PASS confirmation lists fonts-text → layout → exercises: 習題與考卷（exercises texlive-2026-c0bd2b17f05d，下載 148 KB，安裝後 973 KB；gpl2、lppl1.3、lppl1.3c） / 一併安裝（相依套件）：fonts-text、layout / pdfLaTeX 內文字型（fonts-text texlive-2026-9e77414d93f4，下載 102.8 MB，安裝後 314.3 MB；apache2 lppl1.3c、apache2 ofl lppl、gfl、gpl、gpl ofl lppl、lppl、lppl gpl、lppl1、lppl1.3、lppl1.3 gfl、lppl1.3c、lppl1.3c ofl、ofl lppl、ofl lppl1.3、ofl lppl1.3c、other-free） / 版面與文字（layout texlive-2026-a363234716ce，下載 1.1 MB，安裝後 4 MB；apache2、cc0 lppl1.3c、lppl1.2、lppl1.3、lppl1.3c、mit、other-free、pd） / 共 3 個套件，下載 104.1 MB，安裝後 319.3 MB。來源：smoke | PASS asked first; installed fonts-text, layout, exercises from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming exercises; no substitute PDF | PASS confirmation lists fonts-text → layout → exercises: 習題與考卷（exercises texlive-2026-c0bd2b17f05d，下載 148 KB，安裝後 973 KB；gpl2、lppl1.3、lppl1.3c） / 一併安裝（相依套件）：fonts-text、layout / pdfLaTeX 內文字型（fonts-text texlive-2026-9e77414d93f4，下載 102.8 MB，安裝後 314.3 MB；apache2 lppl1.3c、apache2 ofl lppl、gfl、gpl、gpl ofl lppl、lppl、lppl gpl、lppl1、lppl1.3、lppl1.3 gfl、lppl1.3c、lppl1.3c ofl、ofl lppl、ofl lppl1.3、ofl lppl1.3c、other-free） / 版面與文字（layout texlive-2026-a363234716ce，下載 1.1 MB，安裝後 4 MB；apache2、cc0 lppl1.3c、lppl1.2、lppl1.3、lppl1.3c、mit、other-free、pd） / 共 3 個套件，下載 104.1 MB，安裝後 319.3 MB。來源：smoke | PASS asked first; installed fonts-text, layout, exercises from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS pages: 1 | PASS fonts: 6 fonts, the same"
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load acro-examples.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load acro.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load acro2.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load answers.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load cnltx-base.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load cnltx-doc.cls",
+     "why": "pdflatex refuses it: manual or LaTeX Companion for explanation. Type H <return> for immediate help. ... l.736 \\RequirePackage {multicol,ragged2e} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-cnltx-doc.log."
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load cnltx-example.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load cnltx-listings.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load cnltx-names.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load cnltx-tools.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load cnltx-translations.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load cnltx.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load embrac.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load exercise.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load fnpct-2019-10-05.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load fnpct.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load idxcmds.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load probsoln.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load xsim-manual.cls",
+     "why": "pdflatex refuses it: new name. (Default extension: sty) Enter file name: ! Emergency stop. <read *> l.195 }{} ^^M ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-xsim-manual.log."
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load xsim.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load xsimverb.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "sha256": "ce30b459ddc1393a354c4243dcf17aadaeda0368557d6e1e14e7c010caad18be",
+     "status": "PASS",
+     "test": "document exercises.tex",
+     "why": ""
+    }
+   ],
+   "summary": {
+    "FAIL": 0,
+    "PASS": 22,
+    "skipped": 2
+   },
+   "version": "texlive-2026-c0bd2b17f05d"
+  },
+  "9e4378898969f073b1bd5d789ead881acf9ebf24a599d8b8a880056b9e76a4e7": {
+   "archive": "cjk-pdflatex-texlive-2026-r60865-r15878.tar.xz",
+   "bundle": "cjk-pdflatex",
+   "bytes": 27409236,
+   "contains": [
+    "cjk",
+    "arphic"
+   ],
+   "depends": [],
+   "files": 1775,
+   "installedSize": 32781136,
+   "pass": true,
+   "results": [
+    {
+     "status": "PASS",
+     "test": "archive",
+     "why": "size, SHA-256 and every file of cjk-pdflatex match"
+    },
+    {
+     "status": "PASS",
+     "test": "app",
+     "why": "PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming cjk-pdflatex; no substitute PDF | PASS confirmation lists cjk-pdflatex: pdfLaTeX 中日韓文支援（cjk-pdflatex texlive-2026-r60865-r15878，下載 27.4 MB，安裝後 32.8 MB；Arphic-1999、GPL-2.0-or-later） / 共 1 個套件，下載 27.4 MB，安裝後 32.8 MB。來源：smoke | PASS asked first; installed cjk-pdflatex from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming cjk-pdflatex; no substitute PDF | PASS confirmation lists cjk-pdflatex: pdfLaTeX 中日韓文支援（cjk-pdflatex texlive-2026-r60865-r15878，下載 27.4 MB，安裝後 32.8 MB；Arphic-1999、GPL-2.0-or-later） / 共 1 個套件，下載 27.4 MB，安裝後 32.8 MB。來源：smoke | PASS asked first; installed cjk-pdflatex from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS pages: 1 | PASS fonts: 52 fonts, the same"
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "sha256": "1190f4f15d9a1714e2d6688aa541e2f151e7c0a13519e033e9d7198166696b73",
+     "status": "PASS",
+     "test": "document cjk-pdflatex.tex",
+     "why": ""
+    }
+   ],
+   "summary": {
+    "FAIL": 0,
+    "PASS": 3,
+    "skipped": 0
+   },
+   "version": "texlive-2026-r60865-r15878"
+  },
+  "bb0261c4c5b0a99bb85bb5f3a0890630ab7449614b6fb9026609de168706199f": {
+   "archive": "fonts-extra-texlive-2026-beb191640f75.tar.xz",
+   "bundle": "fonts-extra",
+   "bytes": 64859768,
+   "contains": [
+    "cbfonts"
+   ],
+   "depends": [],
+   "files": 2925,
+   "installedSize": 76592079,
+   "pass": true,
+   "results": [
+    {
+     "status": "PASS",
+     "test": "archive",
+     "why": "size, SHA-256 and every file of fonts-extra match"
+    },
+    {
+     "status": "PASS",
+     "test": "app",
+     "why": "PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming fonts-extra; no substitute PDF | PASS confirmation lists fonts-extra: 額外字型（fonts-extra texlive-2026-beb191640f75，下載 64.9 MB，安裝後 76.6 MB；lppl） / 共 1 個套件，下載 64.9 MB，安裝後 76.6 MB。來源：smoke | PASS asked first; installed fonts-extra from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming fonts-extra; no substitute PDF | PASS confirmation lists fonts-extra: 額外字型（fonts-extra texlive-2026-beb191640f75，下載 64.9 MB，安裝後 76.6 MB；lppl） / 共 1 個套件，下載 64.9 MB，安裝後 76.6 MB。來源：smoke | PASS asked first; installed fonts-extra from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS pages: 1 | PASS fonts: 6 fonts, the same"
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "sha256": "f6fc01886b29eb1362c963f8881d4c15aa4e2fc81ecc225c1de3b6fcbe983702",
+     "status": "PASS",
+     "test": "document fonts-extra-greek.tex",
+     "why": ""
+    }
+   ],
+   "summary": {
+    "FAIL": 0,
+    "PASS": 3,
+    "skipped": 0
+   },
+   "version": "texlive-2026-beb191640f75"
+  },
+  "cf3dcb4d30386d0d52c4aef9ad7f9b2d15d4cfe7ed17b83db36bc7a88a75a6a9": {
+   "archive": "layout-texlive-2026-a363234716ce.tar.xz",
+   "bundle": "layout",
+   "bytes": 1145900,
+   "contains": [
+    "awesomebox",
+    "changebar",
+    "changes",
+    "datetime2",
+    "doclicense",
+    "easy-todo",
+    "fixme",
+    "hyperxmp",
+    "lastpage",
+    "mwe",
+    "orcidlink",
+    "pdfcomment",
+    "sectsty",
+    "soulpos",
+    "textpos",
+    "tocbibind",
+    "truncate"
+   ],
+   "depends": [
+    "fonts-text"
+   ],
+   "files": 291,
+   "installedSize": 3995702,
+   "pass": true,
+   "results": [
+    {
+     "status": "PASS",
+     "test": "archive",
+     "why": "size, SHA-256 and every file of fonts-text, layout match"
+    },
+    {
+     "status": "PASS",
+     "test": "app",
+     "why": "PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming layout; no substitute PDF | PASS confirmation lists fonts-text → layout: 版面與文字（layout texlive-2026-a363234716ce，下載 1.1 MB，安裝後 4 MB；apache2、cc0 lppl1.3c、lppl1.2、lppl1.3、lppl1.3c、mit、other-free、pd） / 一併安裝（相依套件）：fonts-text / pdfLaTeX 內文字型（fonts-text texlive-2026-9e77414d93f4，下載 102.8 MB，安裝後 314.3 MB；apache2 lppl1.3c、apache2 ofl lppl、gfl、gpl、gpl ofl lppl、lppl、lppl gpl、lppl1、lppl1.3、lppl1.3 gfl、lppl1.3c、lppl1.3c ofl、ofl lppl、ofl lppl1.3、ofl lppl1.3c、other-free） / 共 2 個套件，下載 103.9 MB，安裝後 318.3 MB。來源：smoke | PASS asked first; installed fonts-text, layout from the index | PASS recompiled after the install: 2 page(s), gen2.pdf written | PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming layout; no substitute PDF | PASS confirmation lists fonts-text → layout: 版面與文字（layout texlive-2026-a363234716ce，下載 1.1 MB，安裝後 4 MB；apache2、cc0 lppl1.3c、lppl1.2、lppl1.3、lppl1.3c、mit、other-free、pd） / 一併安裝（相依套件）：fonts-text / pdfLaTeX 內文字型（fonts-text texlive-2026-9e77414d93f4，下載 102.8 MB，安裝後 314.3 MB；apache2 lppl1.3c、apache2 ofl lppl、gfl、gpl、gpl ofl lppl、lppl、lppl gpl、lppl1、lppl1.3、lppl1.3 gfl、lppl1.3c、lppl1.3c ofl、ofl lppl、ofl lppl1.3、ofl lppl1.3c、other-free） / 共 2 個套件，下載 103.9 MB，安裝後 318.3 MB。來源：smoke | PASS asked first; installed fonts-text, layout from the index | PASS recompiled after the install: 2 page(s), gen2.pdf written | PASS pages: 2 | PASS fonts: 8 fonts, the same"
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load awesomebox.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load changebar.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load changes.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load datetime2-calc.sty",
+     "why": "pdflatex refuses it: (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex))) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfcalendar.code. tex (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex))) ! Undefined control sequence. <argument> \\@dtm@currentyear -\\@dtm@currentmonth -\\@dtm@currentday l.54 {\\@dtm@julianday} % ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-datetime2-calc.log."
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load datetime2.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load doclicense.sty",
+     "why": "pdflatex refuses it: See the hyperxmp package documentation for explanation. Type H <return> for immediate help. ... l.279 } ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-doclicense.log."
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load easy-todo.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load fixme.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxenvlayoutcolor.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/env/fxenvlayoutcolor.sty ! Undefined control sequence. <recently read> \\FXProvidesEnvLayout l.40 \\FXProvidesEnvLayout {color} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxenvlayoutcolor.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxenvlayoutcolorsig.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/env/fxenvlayoutcolorsig.sty ! Undefined control sequence. <recently read> \\FXProvidesEnvLayout l.40 \\FXProvidesEnvLayout {colorsig} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxenvlayoutcolorsig.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxlayoutmarginnote.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/fxlayoutmarginnote.sty ! Undefined control sequence. <recently read> \\FXProvidesLayout l.40 \\FXProvidesLayout {marginnote} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxlayoutmarginnote.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxlayoutpdfcmargin.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/fxlayoutpdfcmargin.sty ! Undefined control sequence. <recently read> \\FXProvidesLayout l.40 \\FXProvidesLayout {pdfcmargin} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxlayoutpdfcmargin.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxlayoutpdfcnote.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/fxlayoutpdfcnote.sty ! Undefined control sequence. <recently read> \\FXProvidesLayout l.40 \\FXProvidesLayout {pdfcnote} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxlayoutpdfcnote.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxlayoutpdfcsigmargin.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/fxlayoutpdfcsigmargin.sty ! Undefined control sequence. <recently read> \\FXProvidesLayout l.40 \\FXProvidesLayout {pdfcsigmargin} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxlayoutpdfcsigmargin.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxlayoutpdfcsignote.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/fxlayoutpdfcsignote.sty ! Undefined control sequence. <recently read> \\FXProvidesLayout l.40 \\FXProvidesLayout {pdfcsignote} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxlayoutpdfcsignote.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxlayoutpdfmargin.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/fxlayoutpdfmargin.sty ! Undefined control sequence. <recently read> \\FXProvidesLayout l.40 \\FXProvidesLayout {pdfmargin} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxlayoutpdfmargin.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxlayoutpdfnote.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/fxlayoutpdfnote.sty ! Undefined control sequence. <recently read> \\FXProvidesLayout l.40 \\FXProvidesLayout {pdfnote} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxlayoutpdfnote.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxlayoutpdfsigmargin.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/fxlayoutpdfsigmargin.sty ! Undefined control sequence. <recently read> \\FXProvidesLayout l.40 \\FXProvidesLayout {pdfsigmargin} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxlayoutpdfsigmargin.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxlayoutpdfsignote.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/fxlayoutpdfsignote.sty ! Undefined control sequence. <recently read> \\FXProvidesLayout l.40 \\FXProvidesLayout {pdfsignote} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxlayoutpdfsignote.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxtargetlayoutchangebar.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/target/fxtargetlayoutchangebar.sty ! Undefined control sequence. <recently read> \\FXProvidesTargetLayout l.40 \\FXProvidesTargetLayout {changebar} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxtargetlayoutchangebar.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxtargetlayoutcolor.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/target/fxtargetlayoutcolor.sty ! Undefined control sequence. <recently read> \\FXProvidesTargetLayout l.40 \\FXProvidesTargetLayout {color} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxtargetlayoutcolor.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxtargetlayoutcolorcb.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/layouts/target/fxtargetlayoutcolorcb.sty ! Undefined control sequence. <recently read> \\FXProvidesTargetLayout l.40 \\FXProvidesTargetLayout {colorcb} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxtargetlayoutcolorcb.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxthemecolor.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/themes/fxthemecolor.sty ! Undefined control sequence. <recently read> \\FXProvidesTheme l.40 \\FXProvidesTheme {color} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxthemecolor.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxthemecolorsig.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/themes/fxthemecolorsig.sty ! Undefined control sequence. <recently read> \\FXProvidesTheme l.40 \\FXProvidesTheme {colorsig} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxthemecolorsig.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fxthemesignature.sty",
+     "why": "pdflatex refuses it: LaTeX document class (/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo)) (/private/tmp/claude-501/s/585273690069/scratchpad/gate12/all/layout/texmf/layo ut/tex/latex/fixme/themes/fxthemesignature.sty ! Undefined control sequence. <recently read> \\FXProvidesTheme l.40 \\FXProvidesTheme {signature} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fxthemesignature.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load hyperxmp.sty",
+     "why": "pdflatex refuses it: See the hyperxmp package documentation for explanation. Type H <return> for immediate help. ... l.279 } ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-hyperxmp.log."
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load lastpage.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load lastpage209.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load lastpage2e.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load lastpageclassic.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load lastpagemodern.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load mwe.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load orcidlink.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load pdfcomment-2018-11-01.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load pdfcomment.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load sectsty.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load soulpos.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load textpos.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tocbibind.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load truncate.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 2,
+     "sha256": "f887f4f4918b634fb499ddab738f0300b538c28108fc7cf2a25fd8a0e59af52b",
+     "status": "PASS",
+     "test": "document layout.tex",
+     "why": ""
+    }
+   ],
+   "summary": {
+    "FAIL": 0,
+    "PASS": 23,
+    "skipped": 20
+   },
+   "version": "texlive-2026-a363234716ce"
+  },
+  "fa2e9005e7d36f5a8a81a33eb1570226557300639361e5d34d63d0dd23cb2f33": {
+   "archive": "fonts-text-texlive-2026-9e77414d93f4.tar.xz",
+   "bundle": "fonts-text",
+   "bytes": 102770964,
+   "contains": [
+    "ccicons",
+    "cochineal",
+    "ebgaramond",
+    "figureversions",
+    "fira",
+    "fontawesome",
+    "fontawesome5",
+    "fontaxes",
+    "fourier",
+    "kastrup",
+    "kpfonts",
+    "lato",
+    "libertine",
+    "ly1",
+    "mweights",
+    "newpx",
+    "newtx",
+    "opensans",
+    "pxfonts",
+    "realscripts",
+    "roboto",
+    "tex-gyre",
+    "txfonts"
+   ],
+   "depends": [],
+   "files": 19027,
+   "installedSize": 314298723,
+   "pass": true,
+   "results": [
+    {
+     "status": "PASS",
+     "test": "archive",
+     "why": "size, SHA-256 and every file of fonts-text match"
+    },
+    {
+     "status": "PASS",
+     "test": "app",
+     "why": "PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming fonts-text; no substitute PDF | PASS confirmation lists fonts-text: pdfLaTeX 內文字型（fonts-text texlive-2026-9e77414d93f4，下載 102.8 MB，安裝後 314.3 MB；apache2 lppl1.3c、apache2 ofl lppl、gfl、gpl、gpl ofl lppl、lppl、lppl gpl、lppl1、lppl1.3、lppl1.3 gfl、lppl1.3c、lppl1.3c ofl、ofl lppl、ofl lppl1.3、ofl lppl1.3c、other-free） / 共 1 個套件，下載 102.8 MB，安裝後 314.3 MB。來源：smoke | PASS asked first; installed fonts-text from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS the 套件 window opened by itself with the prompt; the workspace window has no banner | PASS the document stops naming fonts-text; no substitute PDF | PASS confirmation lists fonts-text: pdfLaTeX 內文字型（fonts-text texlive-2026-9e77414d93f4，下載 102.8 MB，安裝後 314.3 MB；apache2 lppl1.3c、apache2 ofl lppl、gfl、gpl、gpl ofl lppl、lppl、lppl gpl、lppl1、lppl1.3、lppl1.3 gfl、lppl1.3c、lppl1.3c ofl、ofl lppl、ofl lppl1.3、ofl lppl1.3c、other-free） / 共 1 個套件，下載 102.8 MB，安裝後 314.3 MB。來源：smoke | PASS asked first; installed fonts-text from the index | PASS recompiled after the install: 1 page(s), gen2.pdf written | PASS pages: 1 | PASS fonts: 11 fonts, the same"
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load ccicons.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load cochineal.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load ebgaramond.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load figureversions.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load FiraMono.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load FiraSans.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load fontawesome.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fontawesome5-generic-helper.sty",
+     "why": "pdflatex refuses it: package documentation for explanation. Type H <return> for immediate help. ... l.16 ...dividually. Load fontawesome5 instead.}{}} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fontawesome5-generic-helper.log."
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load fontawesome5-utex-helper.sty",
+     "why": "pdflatex refuses it: package documentation for explanation. Type H <return> for immediate help. ... l.15 ...dividually. Load fontawesome5 instead.}{}} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-fontawesome5-utex-helper.log."
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load fontawesome5.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load fontaxes-v1.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load fontaxes.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load fourier-orns.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load fourier.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load kpfonts.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load lato.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load biolinum.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load libertine.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load libertineMono.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load libertineRoman.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load texnansi.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load mweights.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load newpx.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load newpxmath.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load newpxtext.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load newtx.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load newtxmath.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load newtxtext.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load opensans.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load pxfonts.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "status": "skipped",
+     "test": "load realscripts.sty",
+     "why": "pdflatex refuses it: \"lualatex\" instead of (fontspec) \"latex\" or \"pdflatex\". Type <return> to continue. ... l.101 \\msg_fatal:nn {fontspec} {cannot-use-pdftex} ! ==> Fatal error occurred, no output PDF file produced! Transcript written on load-realscripts.log."
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load roboto-mono.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load roboto-serif.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load roboto.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load qbookman.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load qcourier.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load qpalatin.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load qswiss.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load qtimes.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load qzapfcha.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tgadventor.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tgbonum.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tgchorus.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tgcursor.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tgheros.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tgpagella.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tgschola.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load tgtermes.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "status": "PASS",
+     "test": "load txfonts.sty",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "sha256": "b05cfd1fe4834f700dba2b28cc906fc19b20ffbaac987017b97521cf1070454f",
+     "status": "PASS",
+     "test": "document fonts-text.tex",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "sha256": "87d96fe40ecb5da7a37d10ad9c4f3eb7578bef54dfd352e778e1ab4f2fe5f7a9",
+     "status": "PASS",
+     "test": "document fonts-text-sans.tex",
+     "why": ""
+    },
+    {
+     "engine": "pdflatex",
+     "pages": 1,
+     "sha256": "aaec89f244483bbbe4598720c2bb8b1b6ccf22c16923d2d116c10a5a3c08bd05",
+     "status": "PASS",
+     "test": "document fonts-text-libertine.tex",
+     "why": ""
+    }
+   ],
+   "summary": {
+    "FAIL": 0,
+    "PASS": 51,
+    "skipped": 3
+   },
+   "version": "texlive-2026-9e77414d93f4"
+  }
+ },
+ "created": "2026-12-17T08:18:59Z",
+ "format": 1,
+ "reference": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)"
+}
